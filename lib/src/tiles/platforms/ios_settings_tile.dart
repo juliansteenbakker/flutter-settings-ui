@@ -16,6 +16,7 @@ class IOSSettingsTile extends StatefulWidget {
     required this.enabled,
     required this.trailing,
     required this.descriptionInline,
+    required this.backgroundColor,
     Key? key,
   }) : super(key: key);
 
@@ -31,6 +32,7 @@ class IOSSettingsTile extends StatefulWidget {
   final Color? activeSwitchColor;
   final Widget? trailing;
   final bool descriptionInline;
+  final Color? backgroundColor;
 
   @override
   _IOSSettingsTileState createState() => _IOSSettingsTileState();
@@ -199,7 +201,7 @@ class _IOSSettingsTileState extends State<IOSSettingsTile> {
       onTapCancel: () =>
           widget.onPressed == null ? null : changePressState(isPressed: false),
       child: Container(
-        color: isPressed
+        color: widget.backgroundColor != null ? widget.backgroundColor : isPressed
             ? theme.themeData.tileHighlightColor
             : theme.themeData.settingsSectionBackground,
         padding: EdgeInsetsDirectional.only(start: 18),

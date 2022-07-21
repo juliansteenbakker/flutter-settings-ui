@@ -18,6 +18,7 @@ class SettingsTile extends AbstractSettingsTile {
     this.descriptionInlineIos = false,
     this.onPressed,
     this.enabled = true,
+    this.backgroundColor,
     Key? key,
   }) : super(key: key) {
     onToggle = null;
@@ -35,6 +36,7 @@ class SettingsTile extends AbstractSettingsTile {
     this.descriptionInlineIos = false,
     this.onPressed,
     this.enabled = true,
+    this.backgroundColor,
     Key? key,
   }) : super(key: key) {
     onToggle = null;
@@ -54,6 +56,7 @@ class SettingsTile extends AbstractSettingsTile {
     this.description,
     this.onPressed,
     this.enabled = true,
+    this.backgroundColor,
     Key? key,
   }) : super(key: key) {
     value = null;
@@ -74,6 +77,8 @@ class SettingsTile extends AbstractSettingsTile {
 
   final bool descriptionInlineIos;
 
+  final Color? backgroundColor;
+
   /// A function that is called by tap on a tile
   final Function(BuildContext context)? onPressed;
 
@@ -92,25 +97,25 @@ class SettingsTile extends AbstractSettingsTile {
       case DevicePlatform.android:
       case DevicePlatform.fuchsia:
       case DevicePlatform.linux:
-        return AndroidSettingsTile(
-          description: description,
-          onPressed: onPressed,
-          onToggle: onToggle,
-          tileType: tileType,
-          value: value,
-          leading: leading,
-          title: title,
-          enabled: enabled,
-          activeSwitchColor: activeSwitchColor,
-          initialValue: initialValue ?? false,
-          trailing: trailing,
-        );
+        // return AndroidSettingsTile(
+        //   description: description,
+        //   onPressed: onPressed,
+        //   onToggle: onToggle,
+        //   tileType: tileType,
+        //   value: value,
+        //   leading: leading,
+        //   title: title,
+        //   enabled: enabled,
+        //   activeSwitchColor: activeSwitchColor,
+        //   initialValue: initialValue ?? false,
+        //   trailing: trailing,
+        // );
       case DevicePlatform.iOS:
       case DevicePlatform.macOS:
       case DevicePlatform.windows:
         return IOSSettingsTile(
           description: description,
-          descriptionInline: true,
+          descriptionInline: descriptionInlineIos,
           onPressed: onPressed,
           onToggle: onToggle,
           tileType: tileType,
@@ -121,6 +126,7 @@ class SettingsTile extends AbstractSettingsTile {
           enabled: enabled,
           activeSwitchColor: activeSwitchColor,
           initialValue: initialValue ?? false,
+          backgroundColor: backgroundColor,
         );
       case DevicePlatform.web:
         return WebSettingsTile(

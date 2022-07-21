@@ -97,19 +97,20 @@ class SettingsTile extends AbstractSettingsTile {
       case DevicePlatform.android:
       case DevicePlatform.fuchsia:
       case DevicePlatform.linux:
-        // return AndroidSettingsTile(
-        //   description: description,
-        //   onPressed: onPressed,
-        //   onToggle: onToggle,
-        //   tileType: tileType,
-        //   value: value,
-        //   leading: leading,
-        //   title: title,
-        //   enabled: enabled,
-        //   activeSwitchColor: activeSwitchColor,
-        //   initialValue: initialValue ?? false,
-        //   trailing: trailing,
-        // );
+        return AndroidSettingsTile(
+          description: description,
+          onPressed: onPressed,
+          onToggle: onToggle,
+          tileType: tileType,
+          value: value,
+          leading: leading,
+          title: title,
+          enabled: enabled,
+          activeSwitchColor: activeSwitchColor,
+          initialValue: initialValue ?? false,
+          trailing: trailing,
+          backgroundColor: backgroundColor,
+        );
       case DevicePlatform.iOS:
       case DevicePlatform.macOS:
       case DevicePlatform.windows:

@@ -201,9 +201,11 @@ class _IOSSettingsTileState extends State<IOSSettingsTile> {
       onTapCancel: () =>
           widget.onPressed == null ? null : changePressState(isPressed: false),
       child: Container(
-        color: widget.backgroundColor != null ? widget.backgroundColor : isPressed
-            ? theme.themeData.tileHighlightColor
-            : theme.themeData.settingsSectionBackground,
+        color: widget.backgroundColor != null
+            ? widget.backgroundColor
+            : isPressed
+                ? theme.themeData.tileHighlightColor
+                : theme.themeData.settingsSectionBackground,
         padding: EdgeInsetsDirectional.only(start: 18),
         child: Row(
           children: [

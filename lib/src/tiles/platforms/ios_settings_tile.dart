@@ -281,7 +281,9 @@ class IOSSettingsTileState extends State<IOSSettingsTile> {
     } else if (isPressed) {
       background = themeData.tileHighlightColor;
     } else {
-      background = sidebar ? null : themeData.settingsSectionBackground;
+      background =
+          tile.backgroundColor ??
+          (sidebar ? null : themeData.settingsSectionBackground);
     }
 
     // Without callbacks the detector has no tap recognizer, so a row that

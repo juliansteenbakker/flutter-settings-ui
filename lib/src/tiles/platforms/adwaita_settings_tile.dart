@@ -169,6 +169,7 @@ class _AdwaitaSettingsTileState extends State<AdwaitaSettingsTile>
           : null,
       child: _buildRow(theme, isDark: isDark),
     );
+    final background = tile.backgroundColor;
 
     return MergeSemantics(
       child: Semantics(
@@ -199,7 +200,9 @@ class _AdwaitaSettingsTileState extends State<AdwaitaSettingsTile>
                 excludeFromSemantics: true,
                 onTap: _activatable ? _activate : null,
                 onTapCancel: releasePress,
-                child: highlighted,
+                child: background == null
+                    ? highlighted
+                    : ColoredBox(color: background, child: highlighted),
               ),
             ),
           ),

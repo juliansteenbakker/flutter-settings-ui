@@ -26,6 +26,7 @@ class SettingsTileData {
     required this.trailingPadding,
     required this.descriptionPadding,
     required this.titleDescriptionPadding,
+    this.backgroundColor,
   });
 
   final SettingsTileType tileType;
@@ -46,6 +47,7 @@ class SettingsTileData {
   final EdgeInsetsGeometry? trailingPadding;
   final EdgeInsetsGeometry? descriptionPadding;
   final EdgeInsetsGeometry? titleDescriptionPadding;
+  final Color? backgroundColor;
 
   bool get isSwitch => tileType == SettingsTileType.switchTile;
 

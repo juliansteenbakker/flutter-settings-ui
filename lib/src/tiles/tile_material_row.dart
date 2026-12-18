@@ -168,7 +168,7 @@ class MaterialTileRow extends StatelessWidget {
           // detail pane's color, so it looks joined to it.
           color: selected
               ? (theme.selectedTileColor ?? Colors.transparent)
-              : Colors.transparent,
+              : (tile.backgroundColor ?? Colors.transparent),
           child: InkWell(
             onTap: cantShowAnimation
                 ? null

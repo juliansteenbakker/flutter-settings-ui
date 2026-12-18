@@ -263,6 +263,8 @@ class _MacosSettingsTileState extends State<MacosSettingsTile> {
         color: theme.tileHighlightColor ?? const Color(0x00000000),
         child: row,
       );
+    } else if (tile.backgroundColor case final color?) {
+      row = ColoredBox(color: color, child: row);
     }
     if (_showFocusHighlight && _canPress) {
       row = _buildFocusRing(scope, isDark: isDark, child: row);

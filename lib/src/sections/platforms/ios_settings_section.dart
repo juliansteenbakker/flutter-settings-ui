@@ -25,7 +25,7 @@ class IOSSettingsSection extends StatelessWidget {
     final theme = SettingsTheme.of(context);
     final lastTile = tiles.lastOrNull;
     final isLastNonDescriptive =
-        lastTile is SettingsTile && lastTile.description == null;
+        lastTile is SettingsTile && lastTile.footerDescription == null;
     final textScaler = MediaQuery.textScalerOf(context);
     // In an iPad sidebar the rows are inset 16pt, have no card, and groups
     // are 10pt apart.
@@ -78,7 +78,7 @@ class IOSSettingsSection extends StatelessWidget {
   /// A tile's `description` is a footer under its card, so the tile ends a
   /// card and the next one starts a new card.
   static bool _hasFooter(AbstractSettingsTile tile) =>
-      tile is SettingsTile && tile.description != null;
+      tile is SettingsTile && tile.footerDescription != null;
 
   Widget buildTileList({bool sidebar = false}) {
     return ListView.builder(

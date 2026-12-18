@@ -36,8 +36,14 @@ class SettingsTile extends AbstractSettingsTile {
     this.trailingPadding,
     this.descriptionPadding,
     this.titleDescriptionPadding,
+    this.backgroundColor,
+    this.descriptionInlineIos = false,
     super.key,
-  }) : destination = null {
+  }) : destination = null,
+       assert(
+         !descriptionInlineIos || titleDescription == null,
+         'An inline description takes the place of titleDescription.',
+       ) {
     onToggle = null;
     initialValue = null;
     activeSwitchColor = null;
@@ -60,8 +66,13 @@ class SettingsTile extends AbstractSettingsTile {
     this.descriptionPadding,
     this.titleDescriptionPadding,
     this.destination,
+    this.backgroundColor,
+    this.descriptionInlineIos = false,
     super.key,
-  }) {
+  }) : assert(
+         !descriptionInlineIos || titleDescription == null,
+         'An inline description takes the place of titleDescription.',
+       ) {
     onToggle = null;
     initialValue = null;
     activeSwitchColor = null;
@@ -85,8 +96,14 @@ class SettingsTile extends AbstractSettingsTile {
     this.trailingPadding,
     this.descriptionPadding,
     this.titleDescriptionPadding,
+    this.backgroundColor,
+    this.descriptionInlineIos = false,
     super.key,
-  }) : destination = null {
+  }) : destination = null,
+       assert(
+         !descriptionInlineIos || titleDescription == null,
+         'An inline description takes the place of titleDescription.',
+       ) {
     value = null;
     tileType = SettingsTileType.switchTile;
   }
@@ -135,6 +152,18 @@ class SettingsTile extends AbstractSettingsTile {
   /// Replaces the default padding around [titleDescription]. The Android and
   /// web styles don't show [titleDescription].
   final EdgeInsetsGeometry? titleDescriptionPadding;
+
+  /// The color behind this tile in every style, instead of the section's
+  /// background. The pressed and selected colors still show over it.
+  final Color? backgroundColor;
+
+  /// In the iOS and macOS styles, shows [description] inside the row under
+  /// the [title], as the other styles do, instead of as a footer under the
+  /// card. Can't be combined with [titleDescription].
+  final bool descriptionInlineIos;
+
+  /// The [description] the iOS and macOS styles show under the card, if any.
+  Widget? get footerDescription => descriptionInlineIos ? null : description;
 
   /// The page this navigation tile opens (set with
   /// [SettingsTile.navigation]).
@@ -185,12 +214,15 @@ class SettingsTile extends AbstractSettingsTile {
         ? selected
         : null;
     final platform = SettingsTheme.of(context).platform;
+    final inline =
+        descriptionInlineIos &&
+        (platform == DevicePlatform.iOS || platform == DevicePlatform.macOS);
     final tile = SettingsTileData(
       tileType: tileType,
       leading: leading,
       title: title,
-      titleDescription: titleDescription,
-      description: description,
+      titleDescription: inline ? description : titleDescription,
+      description: inline ? null : description,
       onPressed: _effectiveOnPressed,
       onToggle: onToggle,
       value: value,
@@ -204,6 +236,7 @@ class SettingsTile extends AbstractSettingsTile {
       trailingPadding: trailingPadding,
       descriptionPadding: descriptionPadding,
       titleDescriptionPadding: titleDescriptionPadding,
+      backgroundColor: backgroundColor,
     );
 
     if (listPane != null && listPane.sidebar) {

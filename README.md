@@ -242,7 +242,7 @@ The style follows the platform the app runs on, and every browser gets the web s
 |---|---|
 | `SettingsList` | The scrolling list of sections. Optional: `platform`, `brightness`, `applicationType`, `lightTheme` and `darkTheme`, `contentPadding`, `crossAxisAlignment`, `scrollController`, `shrinkWrap`, `physics` |
 | `SettingsSection` | A group of tiles with an optional `title`. `CustomSettingsSection` takes any widget |
-| `SettingsTile` | `SettingsTile()`, `.navigation()` and `.switchTile()`, with `title`, `leading`, `trailing`, `value`, `description`, `titleDescription`, `onPressed`, `enabled`, `compact`. `CustomSettingsTile` takes any widget |
+| `SettingsTile` | `SettingsTile()`, `.navigation()` and `.switchTile()`, with `title`, `leading`, `trailing`, `value`, `description`, `titleDescription`, `onPressed`, `enabled`, `compact`, `backgroundColor`, `descriptionInlineIos`. `CustomSettingsTile` takes any widget |
 | `SettingsDestination` | The page a navigation tile opens: `id`, `builder`, `title`, `actions` |
 | `SettingsSplitView` | The list and the selected page side by side. `SettingsSplitController` selects pages from code |
 | `SettingsThemeData` | Colors and text styles for light and dark mode, over each style's defaults |

@@ -26,6 +26,7 @@ import 'settings_tests/split_view_tests.dart';
 import 'settings_tests/tile_fix_tests.dart';
 import 'settings_tests/tile_padding_tests.dart';
 import 'settings_tests/tile_regression_tests.dart';
+import 'settings_tests/tile_style_tests.dart';
 import 'utils_tests/device_platform_tests.dart';
 
 void main() {
@@ -212,6 +213,10 @@ void main() {
 
   group('SettingsList and SettingsSection fixes (v4.0.0)', () {
     listFixTests();
+  });
+
+  group('Tile styles', () {
+    tileStyleTests();
   });
 
   group('SettingsTile paddings and switch colors (v4.0.0)', () {

@@ -179,7 +179,8 @@ class _FluentSettingsTileState extends State<FluentSettingsTile>
   }) {
     // The border sits over the page (BackgroundSizing InnerBorderEdge), so
     // its translucent colors are flattened onto the page color.
-    final Color card = theme.settingsSectionBackground ?? tokens.card;
+    final Color card =
+        tile.backgroundColor ?? theme.settingsSectionBackground ?? tokens.card;
     final Color page = theme.settingsListBackground ?? tokens.page;
     final Color background;
     final Color borderColor;

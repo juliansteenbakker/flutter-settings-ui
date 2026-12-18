@@ -79,7 +79,7 @@ class MacosSettingsSection extends StatelessWidget {
     var cardStart = 0;
     for (var i = 0; i < tiles.length; i++) {
       final tile = tiles[i];
-      final description = tile is SettingsTile ? tile.description : null;
+      final description = tile is SettingsTile ? tile.footerDescription : null;
       final isLastTile = i == tiles.length - 1;
       if (description == null && !isLastTile) continue;
 
@@ -123,7 +123,7 @@ class MacosSettingsSection extends StatelessWidget {
 bool macosSectionEndsWithFooter(AbstractSettingsSection section) {
   if (section is! SettingsSection || section.tiles.isEmpty) return false;
   final last = section.tiles.last;
-  return last is SettingsTile && last.description != null;
+  return last is SettingsTile && last.footerDescription != null;
 }
 
 /// Tells a [MacosSettingsSection] whether the section shown before it ended

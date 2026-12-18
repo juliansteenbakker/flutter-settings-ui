@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### New features
+* `SettingsTile.backgroundColor`: fills a single tile in every style, for example to mark a changed row. The pressed and selected colors still show over it.
+* `SettingsTile.descriptionInlineIos`: in the iOS and macOS styles, shows `description` inside the row under the title instead of as a footer under the card.
+
 ## [4.0.2] - [October 8, 2026]
 
 ### Internal

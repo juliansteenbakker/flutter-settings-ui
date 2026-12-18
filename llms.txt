@@ -126,6 +126,8 @@ All constructors:
 - `onPressed`: `Function(BuildContext context)?`, written `onPressed: (context) { ... }`.
 - `enabled`: `bool`, default `true`. `false` greys the row and ignores taps.
 - `compact`: `bool`, default `false`. Halves the vertical padding.
+- `backgroundColor`: `Color?`. Fills this tile in every style instead of the section's background, for example to mark a changed row. The pressed and selected colors still show over it.
+- `descriptionInlineIos`: `bool`, default `false`. In the iOS and macOS styles, shows `description` inside the row under the title (as `titleDescription`) instead of as a footer under the card. The other styles already show it in the row. Can't be combined with `titleDescription`.
 - Padding, all `EdgeInsetsGeometry?`, each replacing the default padding around that part: `leadingPadding`, `titlePadding`, `trailingPadding` (in the Android and web styles not on switch tiles), `descriptionPadding`, and `titleDescriptionPadding` (iOS, macOS, Windows and GNOME styles, the only ones that show `titleDescription`).
 
 `SettingsTile` and `SettingsTile.navigation` only:

@@ -20,7 +20,7 @@ class IOSSettingsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = SettingsTheme.of(context);
     final isLastNonDescriptive = tiles.last is SettingsTile &&
-        (tiles.last as SettingsTile).description == null;
+        !(tiles.last as SettingsTile).hasDescriptionBelowIos;
     final textScaler = MediaQuery.textScalerOf(context);
 
     return Padding(
@@ -70,7 +70,7 @@ class IOSSettingsSection extends StatelessWidget {
         if (index == 0 ||
             (index > 0 &&
                 tiles[index - 1] is SettingsTile &&
-                (tiles[index - 1] as SettingsTile).description != null)) {
+                (tiles[index - 1] as SettingsTile).hasDescriptionBelowIos)) {
           enableTop = true;
         }
 
@@ -79,7 +79,7 @@ class IOSSettingsSection extends StatelessWidget {
         if (index == tiles.length - 1 ||
             (index < tiles.length &&
                 tile is SettingsTile &&
-                (tile).description != null)) {
+                tile.hasDescriptionBelowIos)) {
           enableBottom = true;
         }
 

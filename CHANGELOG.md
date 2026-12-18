@@ -1,3 +1,9 @@
+## Unreleased
+
+### New features
+* `backgroundColor` on `SettingsTile`, to color a single tile on every platform
+* `descriptionInlineIos` on `SettingsTile`, to show the description inside the tile under the title on iOS, macOS and Windows instead of below it
+
 ## [3.0.0] - [April 10, 2026]
 
 ### Breaking changes

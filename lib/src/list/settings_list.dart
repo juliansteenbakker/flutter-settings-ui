@@ -90,7 +90,9 @@ class SettingsList extends StatelessWidget {
   }
 
   EdgeInsets calculateDefaultPadding(
-      DevicePlatform platform, BuildContext context) {
+    DevicePlatform platform,
+    BuildContext context,
+  ) {
     if (MediaQuery.of(context).size.width > 810) {
       double padding = (MediaQuery.of(context).size.width - 810) / 2;
       switch (platform) {

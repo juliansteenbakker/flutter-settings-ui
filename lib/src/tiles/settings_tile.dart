@@ -24,8 +24,13 @@ class SettingsTile extends AbstractSettingsTile {
     this.trailingPadding,
     this.descriptionPadding,
     this.titleDescriptionPadding,
+    this.backgroundColor,
+    this.descriptionInlineIos = false,
     super.key,
-  }) {
+  }) : assert(
+          !descriptionInlineIos || titleDescription == null,
+          'An inline description takes the place of titleDescription.',
+        ) {
     onToggle = null;
     initialValue = null;
     activeSwitchColor = null;
@@ -47,8 +52,13 @@ class SettingsTile extends AbstractSettingsTile {
     this.trailingPadding,
     this.descriptionPadding,
     this.titleDescriptionPadding,
+    this.backgroundColor,
+    this.descriptionInlineIos = false,
     super.key,
-  }) {
+  }) : assert(
+          !descriptionInlineIos || titleDescription == null,
+          'An inline description takes the place of titleDescription.',
+        ) {
     onToggle = null;
     initialValue = null;
     activeSwitchColor = null;
@@ -72,8 +82,13 @@ class SettingsTile extends AbstractSettingsTile {
     this.trailingPadding,
     this.descriptionPadding,
     this.titleDescriptionPadding,
+    this.backgroundColor,
+    this.descriptionInlineIos = false,
     super.key,
-  }) {
+  }) : assert(
+          !descriptionInlineIos || titleDescription == null,
+          'An inline description takes the place of titleDescription.',
+        ) {
     value = null;
     tileType = SettingsTileType.switchTile;
   }
@@ -105,6 +120,17 @@ class SettingsTile extends AbstractSettingsTile {
   final EdgeInsetsGeometry? trailingPadding;
   final EdgeInsetsGeometry? descriptionPadding;
   final EdgeInsetsGeometry? titleDescriptionPadding;
+
+  /// The color behind the tile, instead of the section's background.
+  final Color? backgroundColor;
+
+  /// On iOS, macOS and Windows, shows [description] inside the tile under the
+  /// [title] instead of below the tile, as the other platforms do.
+  final bool descriptionInlineIos;
+
+  /// Whether the iOS style shows [description] below the tile.
+  bool get hasDescriptionBelowIos =>
+      description != null && !descriptionInlineIos;
 
   late final Color? activeSwitchColor;
   late final Widget? value;
@@ -138,19 +164,21 @@ class SettingsTile extends AbstractSettingsTile {
           leadingPadding: leadingPadding,
           trailingPadding: trailingPadding,
           descriptionPadding: descriptionPadding,
+          backgroundColor: backgroundColor,
         );
       case DevicePlatform.iOS:
       case DevicePlatform.macOS:
       case DevicePlatform.windows:
         return IOSSettingsTile(
-          description: description,
+          description: descriptionInlineIos ? null : description,
           onPressed: onPressed,
           onToggle: onToggle,
           tileType: tileType,
           value: value,
           leading: leading,
           title: title,
-          titleDescription: titleDescription,
+          titleDescription:
+              descriptionInlineIos ? description : titleDescription,
           trailing: trailing,
           enabled: enabled,
           compact: compact,
@@ -159,6 +187,7 @@ class SettingsTile extends AbstractSettingsTile {
           titlePadding: titlePadding,
           leadingPadding: leadingPadding,
           titleDescriptionPadding: titlePadding,
+          backgroundColor: backgroundColor,
         );
       case DevicePlatform.web:
         return WebSettingsTile(
@@ -178,6 +207,7 @@ class SettingsTile extends AbstractSettingsTile {
           leadingPadding: leadingPadding,
           trailingPadding: trailingPadding,
           descriptionPadding: descriptionPadding,
+          backgroundColor: backgroundColor,
         );
       case DevicePlatform.device:
         throw Exception(

@@ -19,6 +19,7 @@ class AndroidSettingsTile extends StatelessWidget {
     this.leadingPadding,
     this.trailingPadding,
     this.descriptionPadding,
+    this.backgroundColor,
     super.key,
   });
 
@@ -38,6 +39,7 @@ class AndroidSettingsTile extends StatelessWidget {
   final EdgeInsetsGeometry? leadingPadding;
   final EdgeInsetsGeometry? trailingPadding;
   final EdgeInsetsGeometry? descriptionPadding;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +53,7 @@ class AndroidSettingsTile extends StatelessWidget {
     return IgnorePointer(
       ignoring: !enabled,
       child: Material(
-        color: Colors.transparent,
+        color: backgroundColor ?? Colors.transparent,
         child: InkWell(
           onTap: cantShowAnimation
               ? null
@@ -175,7 +177,7 @@ class AndroidSettingsTile extends StatelessWidget {
                     ),
                     child: trailing!,
                   ),
-                )
+                ),
             ],
           ),
         ),

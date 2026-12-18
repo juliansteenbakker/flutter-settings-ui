@@ -9,6 +9,7 @@ import 'settings_tests/setting_tile_tests.dart';
 import 'settings_tests/settings_list_tests.dart';
 import 'settings_tests/settings_sections_tests.dart';
 import 'settings_tests/settings_tile_on_tap_tests.dart';
+import 'settings_tests/tile_style_tests.dart';
 import 'utils_tests/device_platform_tests.dart';
 
 void main() {
@@ -163,6 +164,8 @@ void main() {
   group('Bug fix regression tests (v3.0.0)', () {
     bugFixTests();
   });
+
+  group('Tile styles', tileStyleTests);
 
   group('Settings tile on Tap tests for different platforms', () {
     settingsTileOnTapTests(DevicePlatform.android);

@@ -19,6 +19,7 @@ class WebSettingsTile extends StatelessWidget {
     this.leadingPadding,
     this.trailingPadding,
     this.descriptionPadding,
+    this.backgroundColor,
     super.key,
   });
 
@@ -38,6 +39,7 @@ class WebSettingsTile extends StatelessWidget {
   final EdgeInsetsGeometry? leadingPadding;
   final EdgeInsetsGeometry? trailingPadding;
   final EdgeInsetsGeometry? descriptionPadding;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +53,7 @@ class WebSettingsTile extends StatelessWidget {
     return IgnorePointer(
       ignoring: !enabled,
       child: Material(
-        color: Colors.transparent,
+        color: backgroundColor ?? Colors.transparent,
         child: InkWell(
           onTap: cantShowAnimation
               ? null
@@ -68,9 +70,7 @@ class WebSettingsTile extends StatelessWidget {
               if (leading != null)
                 Padding(
                   padding: leadingPadding ??
-                      const EdgeInsetsDirectional.only(
-                        start: 24,
-                      ),
+                      const EdgeInsetsDirectional.only(start: 24),
                   child: IconTheme(
                     data: IconTheme.of(context).copyWith(
                       color: enabled

@@ -83,7 +83,10 @@ class IOSSettingsTileState extends State<IOSSettingsTile> {
     // Use the platform from SettingsTheme (respects user's explicit choice)
     // rather than re-detecting from the system, which ignored platform overrides.
     if (theme.platform != DevicePlatform.iOS) {
-      content = Material(color: Colors.transparent, child: content);
+      content = Material(
+        color: Colors.transparent,
+        child: content,
+      );
     }
 
     return ClipRRect(
@@ -114,7 +117,9 @@ class IOSSettingsTileState extends State<IOSSettingsTile> {
         top: textScaler.scale(8),
         bottom: additionalInfo.needToShowDivider ? 24 : textScaler.scale(8),
       ),
-      decoration: BoxDecoration(color: theme.themeData.settingsListBackground),
+      decoration: BoxDecoration(
+        color: theme.themeData.settingsListBackground,
+      ),
       child: DefaultTextStyle(
         style: (theme.themeData.tileDescriptionTextStyle ??
                 const TextStyle(fontSize: 13))
@@ -248,16 +253,13 @@ class IOSSettingsTileState extends State<IOSSettingsTile> {
                               Padding(
                                 padding: widget.titlePadding ??
                                     EdgeInsetsDirectional.only(
-                                      top: textScaler.scale(
-                                        widget.compact ? 6.0 : 12.5,
-                                      ),
+                                      top: textScaler
+                                          .scale(widget.compact ? 6.0 : 12.5),
                                       bottom: widget.titleDescription == null
                                           ? textScaler.scale(
-                                              widget.compact ? 6.0 : 12.5,
-                                            )
+                                              widget.compact ? 6.0 : 12.5)
                                           : textScaler.scale(
-                                              widget.compact ? 2.0 : 3.5,
-                                            ),
+                                              widget.compact ? 2.0 : 3.5),
                                     ),
                                 child: DefaultTextStyle(
                                   style: (theme.themeData.tileTextStyle ??

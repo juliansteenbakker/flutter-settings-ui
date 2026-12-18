@@ -67,7 +67,9 @@ class SettingsThemeData {
   /// Override the text style for tile descriptions/values.
   final TextStyle? tileDescriptionTextStyle;
 
-  SettingsThemeData merge({SettingsThemeData? theme}) {
+  SettingsThemeData merge({
+    SettingsThemeData? theme,
+  }) {
     if (theme == null) return this;
 
     return copyWith(

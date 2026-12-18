@@ -70,7 +70,9 @@ class WebSettingsTile extends StatelessWidget {
               if (leading != null)
                 Padding(
                   padding: leadingPadding ??
-                      const EdgeInsetsDirectional.only(start: 24),
+                      const EdgeInsetsDirectional.only(
+                        start: 24,
+                      ),
                   child: IconTheme(
                     data: IconTheme.of(context).copyWith(
                       color: enabled

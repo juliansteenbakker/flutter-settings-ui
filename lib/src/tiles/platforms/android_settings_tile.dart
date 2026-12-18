@@ -177,7 +177,7 @@ class AndroidSettingsTile extends StatelessWidget {
                     ),
                     child: trailing!,
                   ),
-                ),
+                )
             ],
           ),
         ),
